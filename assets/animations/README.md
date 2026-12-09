@@ -1,9 +1,7 @@
-# Sakhile motion integration
+# Character movement integration
 
-The homepage now reacts to the section most visible in the viewport. It updates a live text cue and uses a short, restrained CSS scene movement for welcome, explore, build, showcase, team, plan and contact moments. The motion is driven by `IntersectionObserver` in `character-motion.js` and styled in `character-motion.css`.
+The homepage selects one existing Sakhile GIF per section as visitors move through the page or activate section links. Each selection is shown as a short action beat and then frozen into a still canvas frame, rather than left looping indefinitely. Reduced-motion preferences keep the approved still master visible.
 
-## Important distinction
+The Character Studio page provides explicit one-shot previews for six existing Sakhile GIF studies. MaWeb's supplied showcase is available as existing artwork. Other cast members do not yet have approved artwork in the repository, so the interface identifies them as awaiting art instead of fabricating character designs or promising movements that do not exist.
 
-The available approved character master is a still image. Existing files in `sakhile-chiliza/` include GIF pose studies/montages, but they have not been verified as clean, action-specific frame sequences. The current effect moves the scene/still slightly; it does not invent a walking, typing, talking or waving pose. See `assets/animations/sakhile-scene-cues.json`.
-
-To add true actions later, upload reviewed individual transparent frames or sprite sheets with frame order, action, frame rate, loop and static fallback metadata. The same section-to-action interface can then select genuine sequences. Respect reduced-motion and mobile performance.
+Several source filenames identify their contents as grids, pose packs or montages. They are used as supplied; no assumptions are made that every GIF depicts an isolated, transparent, action-specific sequence. Clean character gestures require reviewed individual frames or sprite sheets with a static fallback and clear action names.
