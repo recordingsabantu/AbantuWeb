@@ -1,18 +1,65 @@
 (() => {
   'use strict';
-  const WHATSAPP='27677574436';
-  const menu=document.querySelector('.menu-toggle');
-  const nav=document.querySelector('.nav');
-  menu?.addEventListener('click',()=>{const open=nav?.classList.toggle('open')??false;menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');menu.textContent=open?'×':'☰'});
-  nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu?.setAttribute('aria-expanded','false');if(menu){menu.textContent='☰';menu.setAttribute('aria-label','Open navigation')}}));
-  const year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear();
-  const money=a=>`R${Number(a).toLocaleString('en-ZA',{maximumFractionDigits:0})}`;
-  const extras=[...document.querySelectorAll('.addon')],dialog=document.getElementById('order-dialog');let selected=null;
-  const extraTotal=()=>extras.filter(i=>i.checked).reduce((s,i)=>s+Number(i.dataset.price||0),0);
-  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v};
-  const update=()=>{const total=extraTotal();set('extra-total',money(total));if(selected&&dialog?.open){set('dialog-plan',selected.name);set('dialog-total',money(selected.price+total));set('dialog-deposit',money(Math.ceil((selected.price+total)/2)))}};
-  extras.forEach(i=>i.addEventListener('change',update));update();
-  document.querySelectorAll('.plan-button').forEach(button=>button.addEventListener('click',()=>{const card=button.closest('.plan');if(!card||!dialog?.showModal)return;selected={name:card.dataset.plan||'Website package',price:Number(card.dataset.price||0)};update();dialog.showModal()}));
-  document.querySelector('.close-dialog')?.addEventListener('click',()=>dialog?.close());dialog?.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
-  document.getElementById('send-order')?.addEventListener('click',()=>{if(!selected)return;const chosen=extras.filter(i=>i.checked).map(i=>`${i.dataset.name} (${money(i.dataset.price)})`);const total=selected.price+extraTotal();const name=document.getElementById('client-name')?.value.trim()||'Not provided';const message=[`Hi AbantuWeb.Designer, I'd like to get started.`,`Name: ${name}`,`Package: ${selected.name} (${money(selected.price)})`,`Extras: ${chosen.length?chosen.join(', '):'None'}`,`Estimated total: ${money(total)}`,`Indicative 50% deposit: ${money(Math.ceil(total/2))}`,'Please contact me to confirm the brief and next steps.'].join('\n');window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`,'_blank','noopener,noreferrer')});
+  const WHATSAPP = '27677574436';
+  const menu = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('.nav');
+
+  menu?.addEventListener('click', () => {
+    const open = nav?.classList.toggle('open') ?? false;
+    menu.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    menu.textContent = open ? '×' : '☰';
+  });
+  nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+    nav.classList.remove('open');
+    menu?.setAttribute('aria-expanded', 'false');
+    if (menu) { menu.textContent = '☰'; menu.setAttribute('aria-label', 'Open navigation'); }
+  }));
+
+  // Keep the language control honest: English is the published interface; other
+  // locales stay visible as planned until human-reviewed translations ship.
+  if (nav && !nav.querySelector('.language-picker')) {
+    const wrapper = document.createElement('label');
+    wrapper.className = 'language-picker';
+    wrapper.innerHTML = '<span class="visually-hidden">Site language</span><select aria-label="Site language"><option value="en">EN</option><optgroup label="South African languages — planned"><option disabled>isiZulu — planned</option><option disabled>isiXhosa — planned</option><option disabled>isiNdebele — planned</option><option disabled>siSwati — planned</option><option disabled>Sesotho — planned</option><option disabled>Sepedi — planned</option><option disabled>Setswana — planned</option><option disabled>Tshivenda — planned</option><option disabled>itsonga — planned</option><option disabled>Afrikaans — planned</option><option disabled>South African Sign Language — planned</option></optgroup><optgroup label="More languages — planned"><option disabled>Português — planned</option><option disabled>Français — planned</option><option disabled>Español — planned</option><option disabled>Kiswahili — planned</option><option disabled>العربية — planned</option><option disabled>Deutsch — planned</option><option disabled>中文 — planned</option></optgroup></select>';
+    nav.append(wrapper);
+  }
+
+  const year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
+  const money = (amount) => `R${Number(amount).toLocaleString('en-ZA', { maximumFractionDigits: 0 })}`;
+  const extras = [...document.querySelectorAll('.addon')];
+  const dialog = document.getElementById('order-dialog');
+  let selectedPlan = null;
+  const extraTotal = () => extras.filter((input) => input.checked).reduce((sum, input) => sum + Number(input.dataset.price || 0), 0);
+  const setText = (id, value) => { const element = document.getElementById(id); if (element) element.textContent = value; };
+  const updateOrder = () => {
+    if (!selectedPlan) return;
+    const total = selectedPlan.price + extraTotal();
+    setText('dialog-plan', selectedPlan.name);
+    setText('dialog-total', money(total));
+    setText('dialog-deposit', money(Math.ceil(total / 2)));
+  };
+  const updateExtras = () => { setText('extra-total', money(extraTotal())); if (dialog?.open) updateOrder(); };
+  extras.forEach((input) => input.addEventListener('change', updateExtras));
+  updateExtras();
+
+  document.querySelectorAll('.plan-button').forEach((button) => button.addEventListener('click', () => {
+    const card = button.closest('.plan');
+    if (!card || !dialog?.showModal) return;
+    selectedPlan = { name: card.dataset.plan || 'Website package', price: Number(card.dataset.price || 0) };
+    updateOrder();
+    dialog.showModal();
+  }));
+  document.querySelector('.close-dialog')?.addEventListener('click', () => dialog?.close());
+  dialog?.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+  dialog?.addEventListener('close', () => { selectedPlan = null; });
+  document.getElementById('send-order')?.addEventListener('click', () => {
+    if (!selectedPlan) return;
+    const chosen = extras.filter((input) => input.checked).map((input) => `${input.dataset.name} (${money(input.dataset.price)})`);
+    const total = selectedPlan.price + extraTotal();
+    const name = document.getElementById('client-name')?.value.trim() || 'Not provided';
+    const message = [`Hi AbantuWeb.Designer, I'd like to get started.`, `Name: ${name}`, `Package: ${selectedPlan.name} (${money(selectedPlan.price)})`, `Extras: ${chosen.length ? chosen.join(', ') : 'None'}`, `Estimated total: ${money(total)}`, `Indicative 50% deposit: ${money(Math.ceil(total / 2))}`, 'Please contact me to confirm the brief and next steps.'].join('\n');
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+  });
 })();

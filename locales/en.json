@@ -1,0 +1,19 @@
+{
+  "locale": "en-ZA",
+  "language_name": "English",
+  "status": "published-source",
+  "reviewed": false,
+  "strings": {
+    "nav.services": "Services",
+    "nav.worlds": "The world",
+    "nav.templates": "Templates",
+    "nav.people": "Our people",
+    "nav.pricing": "Pricing",
+    "nav.start_project": "Start a project",
+    "hero.kicker": "Durban · South Africa · The world",
+    "hero.title": "Build your next digital move.",
+    "hero.description": "AbantuWeb creates websites, brands and digital systems for businesses from the neighbourhood to the boardroom.",
+    "templates.title": "Find your starting point.",
+    "contact.title": "Have a business? Let’s put it online."
+  }
+}
