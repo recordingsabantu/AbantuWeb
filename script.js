@@ -1,39 +1,33 @@
 (() => {
   'use strict';
   const WHATSAPP = '27677574436';
-  const menu = document.querySelector('.menu-toggle');
-  const nav = document.querySelector('.nav');
-
-  // Load the small shared enhancement stylesheet on root-level static pages.
-  if (!document.querySelector('link[data-site-enhancements]')) {
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = 'site-enhancements.css';
-    link.dataset.siteEnhancements = 'true';
-    document.head.append(link);
+  // Shared home-page visual refinement; retain plain static HTML/GitHub Pages setup.
+  if (document.querySelector('.hero-world') && !document.querySelector('link[data-hero-refinement]')) {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = 'hero-refinement.css';
+    css.dataset.heroRefinement = 'true';
+    document.head.append(css);
   }
-
-  menu?.addEventListener('click', () => {
+  const menuButton = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('.nav');
+  menuButton?.addEventListener('click', () => {
     const open = nav?.classList.toggle('open') ?? false;
-    menu.setAttribute('aria-expanded', String(open));
-    menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-    menu.textContent = open ? '×' : '☰';
+    menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    menuButton.textContent = open ? '×' : '☰';
   });
   nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
     nav.classList.remove('open');
-    menu?.setAttribute('aria-expanded', 'false');
-    if (menu) { menu.textContent = '☰'; menu.setAttribute('aria-label', 'Open navigation'); }
+    menuButton?.setAttribute('aria-expanded', 'false');
+    if (menuButton) { menuButton.textContent = '☰'; menuButton.setAttribute('aria-label', 'Open navigation'); }
   }));
-
-  // English is the current interface. Other locales remain disabled until
-  // complete, human-reviewed translations have been published.
   if (nav && !nav.querySelector('.language-picker')) {
     const wrapper = document.createElement('label');
     wrapper.className = 'language-picker';
     wrapper.innerHTML = '<span class="visually-hidden">Site language</span><select aria-label="Site language"><option value="en">EN</option><optgroup label="South African languages — planned"><option disabled>isiZulu — planned</option><option disabled>isiXhosa — planned</option><option disabled>isiNdebele — planned</option><option disabled>siSwati — planned</option><option disabled>Sesotho — planned</option><option disabled>Sepedi — planned</option><option disabled>Setswana — planned</option><option disabled>Tshivenda — planned</option><option disabled>itsonga — planned</option><option disabled>Afrikaans — planned</option><option disabled>South African Sign Language — planned</option></optgroup><optgroup label="More languages — planned"><option disabled>Português — planned</option><option disabled>Français — planned</option><option disabled>Español — planned</option><option disabled>Kiswahili — planned</option><option disabled>العربية — planned</option><option disabled>Deutsch — planned</option><option disabled>中文 — planned</option></optgroup></select>';
     nav.append(wrapper);
   }
-
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
   const money = (amount) => `R${Number(amount).toLocaleString('en-ZA', { maximumFractionDigits: 0 })}`;
@@ -42,21 +36,24 @@
   let selectedPlan = null;
   const extraTotal = () => extras.filter((input) => input.checked).reduce((sum, input) => sum + Number(input.dataset.price || 0), 0);
   const setText = (id, value) => { const element = document.getElementById(id); if (element) element.textContent = value; };
-  const updateOrder = () => {
+  const updateOrderSummary = () => {
     if (!selectedPlan) return;
     const total = selectedPlan.price + extraTotal();
     setText('dialog-plan', selectedPlan.name);
     setText('dialog-total', money(total));
     setText('dialog-deposit', money(Math.ceil(total / 2)));
   };
-  const updateExtras = () => { setText('extra-total', money(extraTotal())); if (dialog?.open) updateOrder(); };
+  const updateExtras = () => {
+    setText('extra-total', money(extraTotal()));
+    if (selectedPlan && dialog?.open) updateOrderSummary();
+  };
   extras.forEach((input) => input.addEventListener('change', updateExtras));
   updateExtras();
   document.querySelectorAll('.plan-button').forEach((button) => button.addEventListener('click', () => {
     const card = button.closest('.plan');
     if (!card || !dialog?.showModal) return;
     selectedPlan = { name: card.dataset.plan || 'Website package', price: Number(card.dataset.price || 0) };
-    updateOrder();
+    updateOrderSummary();
     dialog.showModal();
   }));
   document.querySelector('.close-dialog')?.addEventListener('click', () => dialog?.close());
