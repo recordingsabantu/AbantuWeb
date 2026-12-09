@@ -1,45 +1,6 @@
-# Abantu Street Toon — character and illustration library
+# Abantu Street Toon asset library
 
-This folder is the canonical visual-identity registry for the AbantuWeb character universe. See `registry.json` for character names, roles, identity notes, current asset status and requested actions.
-
-## Production guardrails
-
-- Use the approved owner-provided character artwork and source photographs. Do not invent, substitute or infer a real person's likeness.
-- Keep the same facial identity, skin tone, body proportions, signature features and outfit details across portrait, full-body, expression, pose and outfit exports.
-- Treat every requested asset as **pending** until a real approved file is present. A still image, montage, or pose grid is not automatically a usable animation sequence.
-- Only label an action animated when a genuine sequence or sprite sheet exists and has been reviewed.
-- Preserve transparent masters; export compressed web variants separately. Include alt text, dimensions, source, approval and license/provenance notes.
-- Do not copy third-party reference images into the site without permission or a suitable license. Inspiration links are not asset licenses.
-
-## Recommended file structure
-
-```text
-assets/characters/
-  registry.json
-  README.md
-  sakhile-chiliza/
-    character.json
-    portrait.png
-    full-body.png
-    avatar.webp
-    expressions/{neutral,smile,thinking,talking}.png
-    poses/{typing,walking,waving}.png
-    outfits/{signature,alternate-01}.png
-    animation/{typing,walking,talking,waving}/frame-001.png
-  maweb/
-    character.json
-    portrait.png
-    full-body.png
-    avatar.webp
-    expressions/{neutral,smile,thinking,talking}.png
-    poses/{typing,walking,waving}.png
-  gogo-digital/ ...
-  bra-business/ ...
-  taxi-boss/ ...
-  dj-digital/ ...
-  mama-kasi/ ...
-  future-kid/ ...
-```
+The character identity and production registry is `registry.json`; the web-friendly index of files and current URLs is `../catalog.json`.
 
 ## Canonical character names
 
@@ -52,4 +13,18 @@ assets/characters/
 - Mama Kasi — Mam Khancela, Family and community guide
 - Future Kid — Thingo Lwemvelo, Technology and innovation guide
 
-Artwork for the six additional characters is not present in the registry yet. Upload approved source photos/artwork and tell us the preferred outfits, signature features and likeness approval before generating character-specific assets.
+## File naming for approved uploads
+
+```text
+assets/characters/{character-id}/
+  character.json
+  portrait.png
+  full-body.png
+  avatar.webp
+  expressions/{neutral,smile,thinking,talking}.png
+  poses/{typing,walking,waving}.png
+  outfits/{signature,alternate-01}.png
+  animation/{action}/frame-001.png
+```
+
+The approved Sakhile master files currently live in the legacy root folder `sakhile-chiliza/`; the MaWeb showcase GIF is also at the repository root. Do not remove or move them until replacement paths have been uploaded and verified. Other cast members require approved individual source art. Multi-character reference sheets are not individual character exports. Record source, approval, dimensions, alt text and license/provenance in each character's metadata. A GIF or pose sheet is not automatically a verified animation.

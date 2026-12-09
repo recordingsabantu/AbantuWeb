@@ -4,6 +4,15 @@
   const menu = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.nav');
 
+  // Load the small shared enhancement stylesheet on root-level static pages.
+  if (!document.querySelector('link[data-site-enhancements]')) {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'site-enhancements.css';
+    link.dataset.siteEnhancements = 'true';
+    document.head.append(link);
+  }
+
   menu?.addEventListener('click', () => {
     const open = nav?.classList.toggle('open') ?? false;
     menu.setAttribute('aria-expanded', String(open));
@@ -16,8 +25,8 @@
     if (menu) { menu.textContent = '☰'; menu.setAttribute('aria-label', 'Open navigation'); }
   }));
 
-  // Keep the language control honest: English is the published interface; other
-  // locales stay visible as planned until human-reviewed translations ship.
+  // English is the current interface. Other locales remain disabled until
+  // complete, human-reviewed translations have been published.
   if (nav && !nav.querySelector('.language-picker')) {
     const wrapper = document.createElement('label');
     wrapper.className = 'language-picker';
@@ -43,7 +52,6 @@
   const updateExtras = () => { setText('extra-total', money(extraTotal())); if (dialog?.open) updateOrder(); };
   extras.forEach((input) => input.addEventListener('change', updateExtras));
   updateExtras();
-
   document.querySelectorAll('.plan-button').forEach((button) => button.addEventListener('click', () => {
     const card = button.closest('.plan');
     if (!card || !dialog?.showModal) return;

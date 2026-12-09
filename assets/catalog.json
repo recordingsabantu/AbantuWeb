@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "policy": "Only publish owner-supplied or approved original artwork. Preserve existing URLs until binary assets are physically moved and verified.",
+  "characters": [
+    {
+      "id": "sakhile-chiliza",
+      "name": "Sakhile Chiliza",
+      "role": "Lead Developer",
+      "status": "approved master artwork present; requested individual pose/expression exports remain pending",
+      "files": {
+        "master": "sakhile-chiliza/master.png",
+        "web": "sakhile-chiliza/master-1024.png",
+        "portrait": "sakhile-chiliza/portrait.png",
+        "avatar": "sakhile-chiliza/avatar-800.png"
+      }
+    },
+    {
+      "id": "maweb",
+      "name": "MaWeb",
+      "role": "Female developer",
+      "status": "uploaded showcase exists; approved individual web exports and motion sequence require review",
+      "files": { "showcase": "MaWeb%20Animated%20Character%20Showcase.gif" }
+    },
+    {"id":"gogo-digital","name":"Gogo Digital","person_name":"Gogo Ka Thingo","role":"Community guide","status":"awaiting approved individual artwork","files":{}},
+    {"id":"bra-business","name":"Bra Business","person_name":"Dibanto Magubane","role":"Business consultant","status":"awaiting approved individual artwork","files":{}},
+    {"id":"taxi-boss","name":"Taxi Boss","person_name":"Spikili","role":"Transport specialist","status":"awaiting approved individual artwork","files":{}},
+    {"id":"dj-digital","name":"DJ Digital","person_name":"FORGOTTEN SOULs","role":"Entertainment specialist","status":"awaiting approved individual artwork","files":{}},
+    {"id":"mama-kasi","name":"Mama Kasi","person_name":"Mam Khancela","role":"Family and community guide","status":"awaiting approved individual artwork","files":{}},
+    {"id":"future-kid","name":"Future Kid","person_name":"Thingo Lwemvelo","role":"Technology and innovation guide","status":"awaiting approved individual artwork","files":{}}
+  ],
+  "environment": {
+    "kasi_world": {"file":"assets/kasi-world.svg","status":"existing vector artwork; review before using as a final scene"}
+  },
+  "icon_sprite": "assets/icons/kasi-icons.svg",
+  "animation_policy": "A still, animated GIF showcase, montage or pose sheet is not automatically an approved animation sequence. Verify frames and motion before labeling it animated."
+}
