@@ -1,0 +1,27 @@
+{
+  "character_id": "sakhile-chiliza",
+  "name": "Sakhile Chiliza",
+  "role": "Lead Developer",
+  "motion_model": "section-aware scene cues on approved still artwork",
+  "status": "implemented-scene-cues; action-specific pose sequences remain pending",
+  "assets": {
+    "still_master": "sakhile-chiliza/master-1024.png",
+    "pose_studies": [
+      "sakhile-chiliza/Nine Poses of a Confident Coder-1.gif",
+      "sakhile-chiliza/ABANTUWEB Gesture Animation Montage-6.gif",
+      "sakhile-chiliza/Animated AbantuWeb Character Action Grid-7.gif",
+      "sakhile-chiliza/Sakhile’s Animated Streetwear Poses-5.gif"
+    ]
+  },
+  "scene_cues": {
+    "home": "welcome",
+    "worlds": "explore",
+    "services": "build",
+    "templates": "showcase",
+    "characters": "team",
+    "packages": "plan",
+    "contact": "connect"
+  },
+  "limitations": "CSS cues animate the scene and approved still position only. They do not generate or imply distinct character gestures. Use reviewed action-specific frame sequences when available.",
+  "reduced_motion": "prefers-reduced-motion disables all continuous and entrance motion"
+}
